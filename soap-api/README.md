@@ -62,7 +62,12 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
 
 ### Subir o serviço SOAP
 
-Execute a classe `br.com.brightspot.soap.MainSoapServer` pela IDE ou configuração de execução Java.
+Execute a classe `br.com.brightspot.soap.MainSoapServer` pela IDE ou pelo terminal:
+
+```bash
+mvn clean install
+mvn exec:java -Dexec.mainClass="br.com.brightspot.soap.MainSoapServer"
+```
 
 Ao iniciar, o servidor publica os endpoints em:
 
@@ -78,8 +83,8 @@ Ao iniciar, o servidor publica os endpoints em:
 
 ### Telemetria
 
-| Operação          | Descrição                                              |
-| ----------------- | ------------------------------------------------------ |
+| Operação              | Descrição                                              |
+| --------------------- | ------------------------------------------------------ |
 | `ProcessarTelemetria` | Processa leituras do gadget e retorna o nível de risco |
 
 **Parâmetros de entrada**
@@ -105,8 +110,8 @@ Ao iniciar, o servidor publica os endpoints em:
 
 ### Alertas
 
-| Operação          | Descrição                                  |
-| ----------------- | ------------------------------------------ |
+| Operação           | Descrição                                 |
+| ------------------ | ----------------------------------------- |
 | `ConsultarAlertas` | Retorna o histórico de alertas por gadget |
 
 **Parâmetro de entrada**
