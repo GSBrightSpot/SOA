@@ -59,6 +59,7 @@ DB_USER=seu_usuario
 DB_PASSWORD=sua_senha
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
 ```
+> [Como criar um webhook no Discord](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
 
 ### Subir o serviço SOAP
 
@@ -107,6 +108,25 @@ Ao iniciar, o servidor publica os endpoints em:
 - `CRITICO` quando gases, temperatura ou vibração ultrapassam limites severos;
 - `ATENCAO` quando há anomalias operacionais;
 - `NORMAL` quando as leituras permanecem dentro da faixa segura.
+  
+**Exemplo de requisição SOAP para ProcessarTelemetria**
+
+```xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tel="http://brightspot.com.br/ws/telemetria">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <tel:ProcessarTelemetria>
+            <gadgetId>2</gadgetId>
+            <temperatura>46.5</temperatura>
+            <umidade>65.0</umidade>
+            <luminosidade>450.0</luminosidade>
+            <gases>16.0</gases>
+            <vibracao>20.0</vibracao>
+            <origemCaixaPreta>0</origemCaixaPreta>
+        </tel:ProcessarTelemetria>
+    </soapenv:Body>
+</soapenv:Envelope>
+```
 
 ### Alertas
 
@@ -126,6 +146,19 @@ Ao iniciar, o servidor publica os endpoints em:
 - `mensagemIa`
 - `acaoSugerida`
 - `dataAlerta`
+
+**Exemplo de requisição SOAP para ConsultarAlertas**
+
+```xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tel="http://brightspot.com.br/ws/alertas">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <tel:ConsultarAlertas>
+            <gadgetId>1</gadgetId>
+        </tel:ConsultarAlertas>
+    </soapenv:Body>
+</soapenv:Envelope>
+```
 
 ## Integração entre serviços
 
