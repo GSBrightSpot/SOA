@@ -86,7 +86,13 @@ cd rest-api
 
 ### 2. Subindo o Serviço SOAP (Porta 8081)
 
-O serviço SOAP deve ser inicializado através da classe principal `MainSoapServer` (via IDE ou task de execução Java).
+O serviço SOAP deve ser inicializado através da classe principal `MainSoapServer`, via IDE ou terminal:
+
+```bash
+mvn clean install
+mvn exec:java -Dexec.mainClass="br.com.brightspot.soap.MainSoapServer"
+```
+
 Após iniciado, os contratos WSDL ficarão disponíveis em:
 
 * **Telemetria:** `http://localhost:8081/ws/telemetria?wsdl`
