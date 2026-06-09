@@ -1,0 +1,31 @@
+info:
+  name: Atualizar
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:8080/gadgets/:id
+  params:
+    - name: id
+      value: "1"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "codigoSerie": "US-2026-001",
+        "nome": "Sonda-A1",
+        "modoOperacao": "EXPLORACAO",
+        "statusConexao": "OFFLINE",
+        "bateria": 87.5,
+        "latitude": -23.55052,
+        "longitude": -46.6333
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

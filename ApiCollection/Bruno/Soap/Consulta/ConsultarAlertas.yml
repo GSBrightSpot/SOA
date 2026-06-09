@@ -1,0 +1,35 @@
+info:
+  name: ConsultarAlertas
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8081/ws/alertas
+  headers:
+    - name: Content-Type
+      value: text/xml;charset=UTF-8
+  body:
+    type: xml
+    data: "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tel=\"http://brightspot.com.br/ws/alertas\">\r
+
+      \    <soapenv:Header/>\r
+
+      \    <soapenv:Body>\r
+
+      \        <tel:ConsultarAlertas>\r
+
+      \            <gadgetId>1</gadgetId>\r
+
+      \        </tel:ConsultarAlertas>\r
+
+      \    </soapenv:Body>\r
+
+      </soapenv:Envelope>"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

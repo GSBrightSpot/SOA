@@ -1,0 +1,27 @@
+info:
+  name: Registrar
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8080/gadgets
+  body:
+    type: json
+    data: |-
+      {
+        "codigoSerie": "JP-2026-001",
+        "nome": "Sonda-A1",
+        "modoOperacao": "EXPLORACAO",
+        "statusConexao": "OFFLINE",
+        "bateria": 87.5,
+        "latitude": -23.55052,
+        "longitude": -46.6333
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,35 @@
+info:
+  name: ProcessarTelemetria
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8081/ws/telemetria
+  headers:
+    - name: Content-Type
+      value: text/xml;charset=UTF-8
+  body:
+    type: xml
+    data: |-
+      <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tel="http://brightspot.com.br/ws/telemetria">
+          <soapenv:Header/>
+          <soapenv:Body>
+              <tel:ProcessarTelemetria>
+                  <gadgetId>2</gadgetId>
+                  <temperatura>46.5</temperatura>
+                  <umidade>65.0</umidade>
+                  <luminosidade>450.0</luminosidade>
+                  <gases>16.0</gases>
+                  <vibracao>20.0</vibracao>
+                  <origemCaixaPreta>0</origemCaixaPreta>
+              </tel:ProcessarTelemetria>
+          </soapenv:Body>
+      </soapenv:Envelope>
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

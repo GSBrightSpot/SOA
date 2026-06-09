@@ -1,0 +1,24 @@
+info:
+  name: Registrar
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8080/alertas
+  body:
+    type: json
+    data: |-
+      {
+        "gadgetId": 1,
+        "nivelRisco": "CRITICO",
+        "mensagemIa": "Bateria crítica detectada",
+        "acaoSugerida": "Retornar à base"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

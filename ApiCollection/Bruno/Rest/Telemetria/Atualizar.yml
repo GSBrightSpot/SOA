@@ -1,0 +1,32 @@
+info:
+  name: Atualizar
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:8080/telemetrias/:id
+  params:
+    - name: id
+      value: "1"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "gadgetId": 1,
+        "temperatura": 23.8,
+        "umidade": 45.2,
+        "luminosidade": 785.4,
+        "gasesQualidadeAr": 12.5,
+        "vibracaoImpacto": 3.2,
+        "origemCaixaPreta": 0,
+        "dataLeitura": "2026-06-03T16:53:48"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
